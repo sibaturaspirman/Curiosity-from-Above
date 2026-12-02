@@ -18,11 +18,11 @@
   --font:'IQOS','Lexend','Outfit','Segoe UI',Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;background:#000;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+html,body{width:100%;height:100%;background:var(--bg);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 body{display:flex;align-items:center;justify-content:center;font-family:var(--font);color:var(--text)}
 
-/* ===== Stage 1080x1920, di-scale agar pas layar ===== */
-#stage{position:relative;width:1080px;height:1920px;flex:none;overflow:hidden;background:var(--bg);transform-origin:center center}
+/* ===== Stage mengisi seluruh jendela, tanpa pita hitam ===== */
+#stage{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:var(--bg)}
 
 /* ===== Background (prosedural, menyerupai referensi) ===== */
 .bg,.bg>*,.bg-proc>*{position:absolute;inset:0;pointer-events:none}
@@ -90,22 +90,29 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--fo
 @keyframes flash{0%{opacity:1}45%{opacity:1}100%{opacity:0}}
 
 /* --- Result --- */
-#result .lockup{top:96px;width:400px}
-#result h2{position:absolute;top:210px;left:0;right:0;text-align:center;font-weight:700;font-size:62px;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.6)}
-.photo-card{position:absolute;top:320px;left:50%;width:630px;height:1120px;margin-left:-315px;border-radius:28px;overflow:hidden;border:3px solid var(--primary);background:var(--panel);box-shadow:0 0 30px rgba(13,236,255,.18)}
+#result .lockup{top:72px;width:360px}
+#result h2{position:absolute;top:176px;left:0;right:0;text-align:center;font-weight:700;font-size:52px;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.photo-card{position:absolute;top:260px;left:50%;width:470px;height:836px;margin-left:-235px;border-radius:28px;overflow:hidden;border:3px solid var(--primary);background:var(--panel);box-shadow:0 0 30px rgba(13,236,255,.18)}
 .photo-card img{width:100%;height:100%;display:block;object-fit:cover}
-.btn{position:absolute;top:1560px;width:420px;height:88px;border-radius:44px;font:700 28px var(--font);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;outline:none;transition:transform .12s}
+.takeaway{position:absolute;left:80px;right:80px;top:1124px;height:320px;display:flex;align-items:center;gap:40px}
+.qr-box{width:300px;height:300px;flex:none;background:#fff;border-radius:24px;padding:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(13,236,255,.18)}
+.qr-box canvas,.qr-box img{width:100% !important;height:100% !important;object-fit:contain;display:block}
+.qr-box.is-msg{background:rgba(3,22,61,.78);border:2px solid var(--primary);padding:28px}
+.qr-fail{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:100%;text-align:center;font-size:22px;line-height:1.35;color:#fff}
+.qr-retry{appearance:none;height:64px;padding:0 28px;border-radius:32px;border:2px solid var(--outline);background:var(--primary);color:var(--bg);font:700 22px var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.qr-copy h3{font-size:42px;font-weight:700;text-transform:uppercase;line-height:1.05;margin-bottom:18px}
+.qr-copy p{font-size:26px;line-height:1.45;color:var(--text2);white-space:pre-line}
+.btn{position:absolute;top:1488px;width:420px;height:88px;border-radius:44px;font:700 28px var(--font);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;outline:none;transition:transform .12s}
 .btn:active{transform:scale(.96)}
 .btn-primary{background:var(--primary);color:var(--bg);border:2px solid var(--outline)}
 .btn-secondary{background:rgba(3,22,61,.7);color:#fff;border:2px solid var(--primary)}
 #btnRetake{left:100px}
 #btnFinish{right:100px}
 .btn[disabled]{opacity:.5;pointer-events:none}
-.countdown-text{position:absolute;top:1690px;left:0;right:0;text-align:center;font-size:26px;color:var(--text2)}
-.status{position:absolute;top:1470px;left:0;right:0;text-align:center;font-size:26px;color:var(--primary);min-height:34px}
+.countdown-text{position:absolute;top:1604px;left:0;right:0;text-align:center;font-size:26px;color:var(--text2)}
 
 /* --- Settings (tersembunyi) --- */
-#settings{position:absolute;inset:0;background:rgba(2,5,15,.94);display:none;padding:160px 110px;z-index:50;font-size:30px}
+#settings{position:absolute;inset:0;background:rgba(2,5,15,.94);display:none;padding:160px 110px;z-index:50;font-size:30px;overflow:auto}
 #settings.open{display:block}
 #settings h3{font-size:44px;margin-bottom:40px}
 #settings label{display:block;margin:30px 0 10px;color:var(--text2)}
@@ -115,6 +122,39 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--fo
 #settings .info{margin-top:40px;font-size:26px;line-height:1.6;color:var(--text2);white-space:pre-line}
 #settings .btn{position:static;margin-top:50px;width:100%}
 #cornerHotspot{position:absolute;left:0;top:0;width:140px;height:140px;z-index:40}
+
+/* ===== Fit screen: isi mengikuti lebar & tinggi jendela ===== */
+#home{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;height:100%;padding:4vh 6vw 3vh;text-align:center}
+#home .lockup{position:static;transform:none;width:min(500px,42vw);height:auto;flex:none}
+#home h1{position:static;font-size:clamp(34px,min(8.7vw,6.5vh),94px)}
+.disclaimer{position:static;transform:none;width:min(690px,86vw);font-size:clamp(13px,min(2.3vw,1.9vh),25px)}
+.divider{position:static;transform:none;width:min(460px,46vw);flex:none}
+.shutter{position:relative;left:auto;top:auto;margin:0;width:clamp(96px,min(14.8vw,15vh),160px);height:clamp(96px,min(14.8vw,15vh),160px);flex:none}
+#homeShutter,#camShutter{top:auto;left:auto}
+.shutter svg{width:48%;height:48%}
+#home .tap-label{position:static;font-size:clamp(16px,min(2.8vw,2.4vh),31px)}
+#preview{inset:0;width:100%;height:100%;object-fit:cover}
+#camera .lockup{top:3vh;width:min(400px,38vw)}
+#camera h2{top:11vh;font-size:clamp(32px,min(6vw,5vh),66px)}
+#camera .sub{top:17vh;font-size:clamp(16px,min(2.6vw,2.4vh),30px)}
+.cam-dock{position:absolute;left:0;right:0;bottom:3vh;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
+.cam-row{width:min(880px,92vw);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.back-btn{position:static;justify-self:start}
+#camShutter{grid-column:2}
+#camera .tap-label{position:static;font-size:clamp(16px,min(2.8vw,2.4vh),31px)}
+#result{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;padding:3vh 4vw 2.5vh;gap:1.4vh}
+#result .lockup{position:static;transform:none;width:min(360px,34vw);height:auto;flex:none}
+#result h2{position:static;font-size:clamp(26px,min(4.8vw,3.6vh),52px)}
+.photo-card{position:static;margin:0;width:auto;height:auto;max-height:42vh;aspect-ratio:9/16;flex:1 1 auto;min-height:0}
+.takeaway{position:static;left:auto;right:auto;top:auto;width:min(920px,92vw);height:auto;flex:none}
+.qr-box{width:clamp(120px,18vh,240px);height:clamp(120px,18vh,240px)}
+.qr-copy h3{font-size:clamp(20px,min(3.6vw,3.2vh),40px)}
+.qr-copy p{font-size:clamp(13px,min(2vw,2vh),24px)}
+.actions{display:flex;justify-content:space-between;gap:3vw;width:min(920px,92vw);flex:none}
+.actions .btn{position:static;width:min(420px,44vw);height:clamp(60px,8vh,88px);font-size:clamp(16px,2.2vw,28px)}
+.countdown-text{position:static;font-size:clamp(14px,min(2.2vw,2vh),26px)}
+#settings{padding:5vh 7vw}
+.bg-flame svg{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -256,11 +296,15 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--fo
     <div class="sub">Look up to the camera above</div>
     <div class="cam-msg">Camera not available.<br>Check the camera connection and browser permission.</div>
     <div id="countdown"><span></span></div>
-    <button class="back-btn" id="btnBack">Back</button>
-    <button class="shutter" id="camShutter" aria-label="Capture">
-      <svg viewBox="0 0 64 64" fill="none" stroke="#02050F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 22a5 5 0 0 1 5-5h8l4-6h14l4 6h8a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z"/><circle cx="32" cy="33" r="10"/></svg>
-    </button>
-    <div class="tap-label">Tap to start the 3-2-1 countdown</div>
+    <div class="cam-dock">
+      <div class="cam-row">
+        <button class="back-btn" id="btnBack">Back</button>
+        <button class="shutter" id="camShutter" aria-label="Capture">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#02050F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 22a5 5 0 0 1 5-5h8l4-6h14l4 6h8a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z"/><circle cx="32" cy="33" r="10"/></svg>
+        </button>
+      </div>
+      <div class="tap-label">Tap to start the 3-2-1 countdown</div>
+    </div>
     <div id="flash"></div>
   </section>
 
@@ -269,9 +313,17 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--fo
     <img class="lockup js-lockup" alt="">
     <h2>Your photo is ready</h2>
     <div class="photo-card"><img id="resultImg" alt="Your photo"></div>
-    <div class="status" id="status"></div>
-    <button class="btn btn-secondary" id="btnRetake">Retake</button>
-    <button class="btn btn-primary" id="btnFinish">Finish</button>
+    <div class="takeaway">
+      <div class="qr-box" id="qrBox" aria-label="QR code to download your photo"></div>
+      <div class="qr-copy">
+        <h3>Scan to download</h3>
+        <p id="qrNote">Preparing your QR code…</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" id="btnRetake">Retake</button>
+      <button class="btn btn-primary" id="btnFinish">Finish</button>
+    </div>
     <div class="countdown-text" id="resultTimer"></div>
   </section>
 
@@ -281,8 +333,13 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--fo
     <h3>Booth settings</h3>
     <label for="setCam">Camera</label>
     <select id="setCam"></select>
-    <label for="setRot">Rotate camera (if the camera is mounted sideways)</label>
-    <select id="setRot"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
+    <label for="setRot">Putar kamera (kalau dipasang landscape lalu dimiringkan)</label>
+    <select id="setRot">
+      <option value="0">0° — tegak</option>
+      <option value="90">90° — miring ke kanan</option>
+      <option value="180">180° — terbalik</option>
+      <option value="270">270° — miring ke kiri</option>
+    </select>
     <label for="setCount">Countdown (seconds)</label>
     <input type="number" id="setCount" min="1" max="10">
     <div class="row"><input type="checkbox" id="setMirror"><span>Mirror preview (saved photo is never mirrored)</span></div>
@@ -291,18 +348,20 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--fo
   </div>
 </div>
 
+<script src="qrcode.min.js"></script>
 <script>
 /* ================= CONFIG ================= */
 const CONFIG = {
   OUTPUT_W: 1080, OUTPUT_H: 1920,          // resolusi foto & kamera
-  JPEG_QUALITY: 0.95,
+  JPEG_QUALITY: 0.92,
   LOGO_SRC: 'logo-lockup-white.png',       // aset asli; kalau tidak ada → pakai logo embedded (placeholder)
   BG_SRC: 'background-web.png',            // KV portrait; kalau tidak ada → background prosedural
   FRAME_SRC: 'frame.png',                  // overlay PNG 1080x1920 transparan (opsional, hanya via http://)
   BRAND_ON_PHOTO: true,                    // kalau FRAME_SRC tidak ada: logo + teks di foto
   PHOTO_FOOTER: 'DISCOVERY DECK  ·  11–13 DEC 2026  ·  JIEXPO KEMAYORAN',
-  SAVE_MODE: 'download',                   // 'download' | 'upload' | 'none'
-  UPLOAD_URL: '',                          // dipakai jika SAVE_MODE = 'upload' (POST multipart field "image")
+  // API yang sama dengan Find Your True Bond: POST multipart name, phone, file → { file: url } di dalam QR
+  UPLOAD_ENDPOINT: 'https://photo-ai-iims.zirolu.id/v1/iqos',
+  UPLOAD_AUTH: 'de2e0cc3-65da-48a4-8473-484f29386d61:xZC8Zo4DAWR5Yh6Lrq4QE3aaRYJl9lss',
   TIMEOUT_CAMERA: 30, TIMEOUT_RESULT: 60,  // detik → kembali ke Home
   DEFAULTS: { deviceId: '', rotate: 0, mirror: true, countdown: 3 }
 };
@@ -315,11 +374,7 @@ let settings = Object.assign({}, CONFIG.DEFAULTS);
 try { Object.assign(settings, JSON.parse(localStorage.getItem('dd-booth-settings') || '{}')); } catch(e){}
 function saveSettings(){ try { localStorage.setItem('dd-booth-settings', JSON.stringify(settings)); } catch(e){} }
 
-function fit(){
-  const s = Math.min(window.innerWidth/1080, window.innerHeight/1920);
-  stage.style.transform = `scale(${s})`;
-}
-window.addEventListener('resize', fit); fit();
+function fit(){ stage.style.transform = 'none'; }
 
 function debounce(fn, ms=500){ let last=0; return (...a)=>{ const n=Date.now(); if(n-last<ms) return; last=n; fn(...a); }; }
 function loadImg(src){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=src; }); }
@@ -342,7 +397,13 @@ let logoForCanvas = null, frameImg = null;
 
 /* ================= screens & timers ================= */
 let current = 'home', idleTimer = null, tickTimer = null;
+let uploadCtrl = null, uploadSeq = 0;
+function abortUpload(){
+  uploadSeq++;
+  if (uploadCtrl) { try { uploadCtrl.abort(); } catch(e){} uploadCtrl = null; }
+}
 function show(id){
+  if (current === 'result' && id !== 'result') abortUpload();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   current = id;
   clearTimeout(idleTimer); clearInterval(tickTimer);
@@ -430,11 +491,13 @@ async function runCountdown(){
   lastPhoto = composePhoto();
   await wait(360);
   $('#resultImg').src = lastPhoto.toDataURL('image/jpeg', 0.9);
-  $('#status').textContent = '';
   $('#btnFinish').disabled = false; $('#btnRetake').disabled = false;
   counting = false;
   stopCamera();
+  showQrMsg('Preparing your QR code…');
+  $('#qrNote').textContent = 'Uploading your photo…\nMengunggah foto Anda…';
   show('result');
+  publishPhoto();
 }
 function composePhoto(){
   const W = CONFIG.OUTPUT_W, H = CONFIG.OUTPUT_H;
@@ -457,31 +520,69 @@ function composePhoto(){
   return c;
 }
 
-/* ================= save ================= */
+/* ================= upload + QR (API yang sama dengan Find Your True Bond) ================= */
+const QR_READY = 'Scan the QR with your phone to save this photo.\nPindai QR dengan ponsel untuk menyimpan foto ini.';
 function canvasBlob(c){ return new Promise(r => c.toBlob(r, 'image/jpeg', CONFIG.JPEG_QUALITY)); }
-async function finish(){
-  if (!lastPhoto) return goHome();
-  $('#btnFinish').disabled = true; $('#btnRetake').disabled = true;
-  const name = 'discovery-deck-' + new Date().toISOString().replace(/[:.]/g,'-').slice(0,19) + '.jpg';
-  try {
-    if (CONFIG.SAVE_MODE === 'download') {
-      const blob = await canvasBlob(lastPhoto);
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    } else if (CONFIG.SAVE_MODE === 'upload' && CONFIG.UPLOAD_URL) {
-      $('#status').textContent = 'Saving your photo…';
-      const blob = await canvasBlob(lastPhoto);
-      let ok = false;
-      for (let i = 0; i < 3 && !ok; i++) {
-        try { const fd = new FormData(); fd.append('image', blob, name);
-              const r = await fetch(CONFIG.UPLOAD_URL, { method: 'POST', body: fd }); ok = r.ok; } catch(e){}
-        if (!ok) await wait(800);
-      }
-      if (!ok) { $('#status').textContent = 'Upload failed. Please try again.'; await wait(1800); }
-    }
-  } catch(e){ console.warn(e); }
-  goHome();
+function makeQR(url){
+  const el = $('#qrBox');
+  el.innerHTML = '';
+  el.classList.remove('is-msg');
+  if (typeof QRCode === 'undefined') { showQrMsg('QR library failed to load.', true); return; }
+  new QRCode(el, { text: url, width: 520, height: 520, colorDark: '#02050F', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
+  $('#qrNote').textContent = QR_READY;
 }
+function showQrMsg(text, retry){
+  const el = $('#qrBox');
+  el.innerHTML = '';
+  el.classList.add('is-msg');
+  const p = document.createElement('p');
+  p.className = 'qr-fail';
+  p.append(document.createTextNode(text));
+  if (retry) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'qr-retry'; b.textContent = 'Retry';
+    b.addEventListener('click', () => publishPhoto());
+    p.append(b);
+  }
+  el.appendChild(p);
+}
+async function publishPhoto(){
+  if (!lastPhoto) return;
+  const seq = ++uploadSeq;
+  if (uploadCtrl) { try { uploadCtrl.abort(); } catch(e){} }
+  const ctrl = uploadCtrl = new AbortController();
+  showQrMsg('Preparing your QR code…');
+  $('#qrNote').textContent = 'Uploading your photo…\nMengunggah foto Anda…';
+  try {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new Error('offline');
+    const blob = await canvasBlob(lastPhoto);
+    if (seq !== uploadSeq) return;
+    const fd = new FormData();
+    fd.append('name', 'Curiosity From Above');
+    fd.append('phone', '1');
+    fd.append('file', blob, 'curiosity-from-above-' + Date.now() + '.jpg');
+    const res = await fetch(CONFIG.UPLOAD_ENDPOINT, {
+      method: 'POST',
+      body: fd,
+      signal: ctrl.signal,
+      headers: { Authorization: CONFIG.UPLOAD_AUTH, Accept: 'application/json' }
+    });
+    if (!res.ok) throw new Error('Upload failed (HTTP ' + res.status + ')');
+    const json = await res.json();
+    if (!json || typeof json.file !== 'string') throw new Error('Upload response has no file URL');
+    if (seq !== uploadSeq) return;
+    makeQR(json.file);
+  } catch (err) {
+    if (seq !== uploadSeq || (err && err.name === 'AbortError')) return;
+    console.warn('QR upload failed', err);
+    const offline = err && err.message === 'offline';
+    showQrMsg(offline ? 'No internet connection.' : 'QR could not be generated. Check the connection.', true);
+    $('#qrNote').textContent = 'Tap Retry, or take the photo again.\nKetuk Retry, atau ambil foto lagi.';
+  } finally {
+    if (seq === uploadSeq) uploadCtrl = null;
+  }
+}
+function finish(){ goHome(); }
 
 /* ================= events ================= */
 const startFlow = debounce(async () => { show('camera'); await startCamera(); $('#camShutter').disabled = false; $('#btnBack').disabled = false; });
